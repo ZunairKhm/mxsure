@@ -16,14 +16,14 @@ knitr::opts_chunk$set(
 
 [![R-CMD-check](https://github.com/zunairkhm/mxsure/workflows/R-CMD-check/badge.svg)](https://github.com/zunairkhm/mxsure/actions)
 
+[![DOI](https://img.shields.io/badge/DOI-10.64898%2F2026.06.24.734158-B31B1B?logo=doi&logoColor=white)](https://doi.org/10.64898/2026.06.24.734158)
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="man/figures/logo_dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="man/figures/logo_light.svg">
   <img alt="MxSure logo" src="man/figures/logo_light.svg">
 </picture>
 
-
-<!-- [![DOI](https://zenodo.org/badge/XXXX.svg)](https://zenodo.org/badge/latestdoi/XXXX) -->
 
 <!-- badges: end -->
 
@@ -252,6 +252,8 @@ result$threshold_range
 Confidence intervals for substitution rate estimation are produced via bootstrapping. This can be
 computed faster with multi-threading using the future package. 20 bootstraps is very likely too few,
 you would likely need at least 200 but ideally 500 or 1000.
+
+A strong recommendation is to provide values for the cluster_id variable which results in these clusters being bootstrapped instead of individual SNP comparisons. This accounts for biases if most comparisons come from few individuals or transmission clusters. See the Supplementary figure 6 in the manuscript and the relevant section of the methods for more details.
 
 ```{r}
 future::plan("future::multisession", workers=2)

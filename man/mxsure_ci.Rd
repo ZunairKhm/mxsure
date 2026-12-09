@@ -9,6 +9,7 @@ mxsure_ci(
   unrelated_snp_dist,
   mixed_time_dist = NA,
   mixed_sites = NA,
+  cluster_id = NA,
   sample_size = length(mixed_snp_dist),
   right_truncation = NA,
   bootstraps = 100,
@@ -17,7 +18,6 @@ mxsure_ci(
   tree = NA,
   sampleA = NA,
   sampleB = NA,
-  cluster_id = NA,
   lambda_bounds = c(0, 1),
   k_bounds = c(0, 1),
   intercept_bounds = c(-Inf, Inf),
@@ -35,6 +35,8 @@ mxsure_ci(
 
 \item{mixed_sites}{list of sites considered for each SNP distance in mixed data set}
 
+\item{cluster_id}{either suspected transmission cluster or individual, if provided these will be bootstrapped instead of each individual comparison}
+
 \item{sample_size}{size of each bootstrap sample}
 
 \item{right_truncation}{a SNP distance limit for the data, if set to NA will estimate as if there is no limit}
@@ -50,8 +52,6 @@ mxsure_ci(
 \item{sampleA}{tip labels for sampleA; must the earlier sampled branch}
 
 \item{sampleB}{tip labels for sampleB; must be the later sample branch}
-
-\item{cluster_id}{either suspected transmission cluster or individual, if provided these will be bootstrapped instead of each individual comparison}
 
 \item{lambda_bounds}{bounds of rate estimation in SNPs/year/site if given time and site data}
 
@@ -69,7 +69,8 @@ mxsure_ci(
 Confidence intervals for all estimates produced by mxsure_estimate.
 }
 \description{
-Creates confidence intervals for outputs from mxsure_estimate using bootstrapping. Utilises the furrr package to allow for parallel computation, to enable use the plan() function from the future package.
+Creates confidence intervals for outputs from mxsure_estimate using bootstrapping. If cluster IDs, e.g. individuals or transmission clusters, are provided these will be bootstrapped instead of individual comparisons which can account for biases if most comparisons come from few individuals or transmission clusters. Therefore, it is recommended these are provided.
+Utilises the furrr package to allow for parallel computation, to enable use the plan() function from the future package.
 }
 \examples{
 mixed_distances <- simulate_mixsnp_data(lambda=5, k=0.8, n=100)

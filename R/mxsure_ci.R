@@ -1,11 +1,13 @@
 #' Bootstrapped confidence intervals for related/unrelated strain SNP cutoffs
 #'
-#' Creates confidence intervals for outputs from mxsure_estimate using bootstrapping. Utilises the furrr package to allow for parallel computation, to enable use the plan() function from the future package.
+#' Creates confidence intervals for outputs from mxsure_estimate using bootstrapping. If cluster IDs, e.g. individuals or transmission clusters, are provided these will be bootstrapped instead of individual comparisons which can account for biases if most comparisons come from few individuals or transmission clusters. Therefore, it is recommended these are provided.
+#'  Utilises the furrr package to allow for parallel computation, to enable use the plan() function from the future package.
 #'
 #' @param mixed_snp_dist list of SNP distances from a mixed transmission data set
 #' @param unrelated_snp_dist list of SNP distances from an unrelated data set
 #' @param mixed_time_dist list of time differences between samples from each SNP distance in the mixed data set (in days)
 #' @param mixed_sites list of sites considered for each SNP distance in mixed data set
+#' @param cluster_id either suspected transmission cluster or individual, if provided these will be bootstrapped instead of each individual comparison
 #' @param sample_size size of each bootstrap sample
 #' @param bootstraps number of bootstrap sampling to conduct
 #' @param start_params initial parameters for bootstrap estimates, if NA will try various different start parameters and produce the highest likelihood result. Specifying the start parameters minimises computing time. If "Efficient" (as default) will use original result as starting paramters.
@@ -20,7 +22,6 @@
 #' @param quiet if true will not display progress bar
 #' @param alpha_bounds bounds for alpha paramter in phylo model
 #' @param beta_bounds bounds for beta paramter in phylo model
-#' @param cluster_id either suspected transmission cluster or individual, if provided these will be bootstrapped instead of each individual comparison
 #'
 #' @importFrom furrr future_map_dfr furrr_options
 #' @importFrom dplyr bind_rows summarise across everything slice_sample select
@@ -42,9 +43,9 @@
 #' bootstraps=5) #practical useage would require more bootstraps
 #'
 #' @export
-mxsure_ci <- function(mixed_snp_dist, unrelated_snp_dist, mixed_time_dist=NA, mixed_sites=NA,
+mxsure_ci <- function(mixed_snp_dist, unrelated_snp_dist, mixed_time_dist=NA, mixed_sites=NA, cluster_id=NA,
                       sample_size=length(mixed_snp_dist),right_truncation=NA, bootstraps=100, confidence_level=0.95, start_params="Efficient",
-                      tree=NA, sampleA=NA, sampleB=NA, cluster_id=NA,
+                      tree=NA, sampleA=NA, sampleB=NA,
                       lambda_bounds = c(0, 1), k_bounds=c(0,1), intercept_bounds=c(-Inf, Inf), alpha_bounds=c(1e-10, Inf), beta_bounds=c(1e-10, Inf),
                       quiet=FALSE){
 
