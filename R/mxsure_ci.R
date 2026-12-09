@@ -101,6 +101,8 @@ mxsure_ci <- function(mixed_snp_dist, unrelated_snp_dist, mixed_time_dist=NA, mi
   if (use_clustering) {
     unique_clusters <- unique(mix_data$cluster_id)
     num_clusters <- length(unique_clusters)
+  } else {
+    warning("cluster_id not supplied, using individual SNP comparison bootstrapping instead. Note that clustered bootstrapping is preferred and less biased (see documentation).")
   }
 
 
